@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Érase — una aventura para vivir en familia</title>
+<meta name="description" content="Aventuras temáticas para vivir en familia que transforman una tarde cualquiera en un recuerdo que no se olvida.">
+<meta property="og:title" content="Érase — una aventura para vivir en familia">
+<meta property="og:description" content="Hay tardes que se olvidan. Otras se recuerdan toda la vida.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ── */
+:root {
+  --coral: #E2725B;
+  --terracotta: #B85440;
+  --mustard: #D99A3D;
+  --blue-vintage: #6B8C9E;
+  --sage: #9CA989;
+  --cream: #F5EEE1;
+  --ink: #3D332C;
+
+  --coral-700: #A8412E;
+  --coral-600: #C8543C;
+  --coral-500: #E2725B;
+  --coral-400: #EB8E7A;
+  --coral-300: #F3B2A3;
+  --coral-200: #F8D2C9;
+  --coral-100: #FBE7E0;
+
+  --terracotta-700: #8E3F2E;
+  --terracotta-600: #A24A37;
+  --terracotta-500: #B85440;
+  --terracotta-300: #D38974;
+
+  --mustard-600: #BF8129;
+  --mustard-500: #D99A3D;
+  --mustard-300: #ECC588;
+  --mustard-100: #F7EACB;
+
+  --blue-600: #547084;
+  --blue-500: #6B8C9E;
+  --blue-300: #A7C0CE;
+  --blue-100: #DCE6EC;
+  --sage-600: #7E8C6C;
+  --sage-500: #9CA989;
+  --sage-300: #C3CCB4;
+  --sage-100: #E6EADD;
+
+  --ink-900: #2A231E;
+  --ink-800: #3D332C;
+  --ink-700: #5A4D43;
+  --ink-600: #75675B;
+  --ink-500: #948576;
+  --ink-400: #B6A797;
+  --ink-300: #D4C7B6;
+  --cream-50: #FBF7EF;
+  --cream-100: #F5EEE1;
+  --cream-200: #EDE3D1;
+  --cream-300: #E2D4BD;
+  --paper: #FFFCF6;
+  --white: #FFFFFF;
+
+  --bg-base: var(--cream-100);
+  --surface-card: var(--paper);
+  --surface-ink: var(--ink-800);
+  --text-primary: var(--ink-800);
+  --text-secondary: var(--ink-600);
+  --text-muted: var(--ink-500);
+  --text-on-dark: var(--cream-50);
+  --brand: var(--coral-500);
+  --brand-strong: var(--terracotta-500);
+  --brand-soft: var(--coral-100);
+  --accent: var(--mustard-500);
+  --border-soft: var(--cream-300);
+  --focus-ring: var(--terracotta-500);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-quote: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extra: 800;
+  --fw-black: 900;
+  --display-soft: "opsz" 144, "SOFT" 50, "WONK" 1;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 44px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 6px rgba(61,51,44,0.08);
+  --shadow-md: 0 6px 18px rgba(61,51,44,0.10);
+  --shadow-lg: 0 14px 38px rgba(61,51,44,0.14);
+  --shadow-xl: 0 28px 64px rgba(61,51,44,0.18);
+  --shadow-coral: 0 10px 28px rgba(226,114,91,0.30);
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-magic: cubic-bezier(0.34, 1.32, 0.46, 1);
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.18em;
+  --leading-tight: 1.06;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+
+  --container-md: 860px;
+  --container-lg: 1100px;
+  --section-y: 6rem;
+  --gutter: 1.5rem;
+
+  --fam-historia: var(--terracotta-500);
+  --fam-mar: var(--blue-500);
+  --fam-naturaleza: var(--sage-600);
+  --fam-mundos: #6A6A8E;
+  --fam-misterio: var(--mustard-600);
+}
+
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: var(--leading-normal);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  margin: 0;
+  font-variation-settings: var(--display-soft);
+}
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--terracotta-600); text-decoration: none; }
+a:hover { color: var(--terracotta-700); }
+img { display: block; max-width: 100%; }
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--terracotta-600);
+  display: block;
+  margin-bottom: 0.875rem;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--dur-base) var(--ease-soft);
+  line-height: 1;
+}
+.btn:active { transform: scale(0.97); }
+.btn--primary {
+  background: var(--coral-500);
+  color: var(--cream-50);
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow-coral);
+  font-size: 1.0625rem;
+}
+.btn--primary:hover {
+  background: var(--terracotta-500);
+  box-shadow: var(--shadow-lg);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--terracotta-600);
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--border-soft);
+}
+.btn--ghost:hover {
+  background: var(--cream-200);
+}
+
+/* ── Section wrapper ── */
+.section {
+  padding: var(--section-y) var(--gutter);
+}
+.section__inner {
+  max-width: var(--container-lg);
+  margin: 0 auto;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-soft);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ══════════════════════════════════
+   HEADER
+   ══════════════════════════════════ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  background: rgba(245,238,225,0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+  transition: background var(--dur-base) var(--ease-soft);
+}
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.brand__mark {
+  height: 46px;
+  width: auto;
+  display: block;
+}
+.brand__tag {
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-size: 0.6875rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+  padding-left: 0.36em;
+  line-height: 1;
+}
+@media (min-width: 640px) {
+  .brand__mark { height: 54px; }
+  .brand__tag { font-size: 0.75rem; }
+}
+
+/* ══════════════════════════════════
+   1. HERO
+   ══════════════════════════════════ */
+.hero {
+  padding: clamp(2.5rem, 7vw, 5.25rem) clamp(1.25rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem);
+  overflow: hidden;
+}
+.hero__grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .hero__grid { grid-template-columns: 1.1fr 1fr; }
+}
+.hero h1 {
+  font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+  line-height: 1.04;
+  margin-top: 0.75rem;
+}
+.hero h1 .accent { color: var(--coral-600); }
+.hero__sub {
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin-top: 1.375rem;
+}
+.hero__actions { margin-top: 1.875rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero__micro {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+
+/* Hero image */
+.hero__visual {
+  position: relative;
+}
+.hero__img-wrap {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  aspect-ratio: 3/2;
+}
+.hero__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(61,51,44,0.28), transparent 40%);
+  pointer-events: none;
+}
+.hero__badge {
+  position: absolute;
+  left: 1.125rem;
+  bottom: 1.125rem;
+  z-index: 2;
+  background: var(--terracotta-500);
+  color: var(--cream-50);
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+.hero__float {
+  display: none;
+}
+@media (min-width: 768px) {
+  .hero__float {
+    display: flex;
+    position: absolute;
+    right: -0.625rem;
+    top: 1.5rem;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 0.75rem 1rem;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: 220px;
+    z-index: 2;
+  }
+}
+.hero__float img { width: 34px; flex-shrink: 0; }
+.hero__float span {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ink-700);
+  font-weight: var(--fw-semibold);
+}
+
+/* ══════════════════════════════════
+   2. LA PROMESA
+   ══════════════════════════════════ */
+.promesa {
+  background: var(--paper);
+}
+.promesa__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .promesa__grid { grid-template-columns: 1fr 1fr; }
+}
+.promesa__img {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 2/3;
+  max-height: 520px;
+}
+.promesa__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.promesa h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-top: 0.75rem;
+}
+.promesa__body {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-top: 1.25rem;
+}
+.promesa__quote {
+  font-family: var(--font-quote);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--coral-600);
+  margin-top: 1.5rem;
+  line-height: var(--leading-snug);
+}
+
+/* ══════════════════════════════════
+   3. CÓMO EMPIEZA LA MAGIA
+   ══════════════════════════════════ */
+.magia__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .magia__grid { grid-template-columns: 1fr 1fr; }
+}
+.magia__img {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 3/2;
+}
+.magia__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.magia h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-top: 0.75rem;
+}
+.magia__body {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-top: 1.25rem;
+}
+
+/* ══════════════════════════════════
+   4. ¿QUÉ HACEMOS ESTA TARDE?
+   ══════════════════════════════════ */
+.roma {
+  background: var(--mustard-100);
+}
+.roma__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .roma__grid { grid-template-columns: 1fr 1fr; }
+}
+.roma__img {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 2/3;
+  max-height: 520px;
+  order: -1;
+}
+@media (min-width: 768px) {
+  .roma__img { order: 1; }
+}
+.roma__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.roma h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-top: 0.75rem;
+}
+.roma__body {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-top: 1.25rem;
+}
+.roma__cta { margin-top: 1.875rem; }
+
+/* ══════════════════════════════════
+   5. GRID MUY PRONTO
+   ══════════════════════════════════ */
+.pronto {
+  text-align: center;
+  background: var(--cream-100);
+  background-image: url("assets/textures/confetti.png");
+  background-size: 460px;
+}
+.pronto h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-top: 0.75rem;
+}
+.pronto__adventures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.pronto__card {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem 2rem;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border-soft);
+  transition: transform var(--dur-base) var(--ease-magic), box-shadow var(--dur-base) var(--ease-soft);
+}
+.pronto__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.pronto__card-icon {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fam-soft, var(--coral-100));
+  color: var(--fam, var(--terracotta-600));
+}
+.pronto__card-icon svg.lucide {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.9;
+}
+.pronto__card-icon .sparkle {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  fill: var(--mustard-500);
+}
+.pronto__card-name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 1.0625rem;
+  color: var(--text-primary);
+  font-variation-settings: var(--display-soft);
+}
+.pronto__cierre {
+  margin-top: 2.75rem;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  color: var(--terracotta-600);
+  line-height: 1.5;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ══════════════════════════════════
+   6. PARA QUIÉN ES ÉRASE
+   ══════════════════════════════════ */
+.paraquien {
+  background: var(--sage-100);
+}
+.paraquien__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .paraquien__grid { grid-template-columns: 1fr 1fr; }
+}
+.paraquien__img {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 2/3;
+  max-height: 520px;
+}
+.paraquien__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.paraquien h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-top: 0.75rem;
+}
+.paraquien__list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.paraquien__list li {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  padding-left: 1.75rem;
+  position: relative;
+}
+.paraquien__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mustard-500);
+}
+
+/* ══════════════════════════════════
+   7. FAQ
+   ══════════════════════════════════ */
+.faq {
+  background: var(--cream-100);
+}
+.faq h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-top: 0.75rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.faq__list {
+  max-width: var(--container-md);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.faq__item {
+  padding: 0;
+  overflow: hidden;
+}
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.125rem 1.5rem;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 1.0625rem;
+  color: var(--text-primary);
+  line-height: 1.35;
+  font-variation-settings: var(--display-soft);
+  list-style: none;
+  transition: color var(--dur-base) var(--ease-soft);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  font-weight: var(--fw-bold);
+  color: var(--terracotta-500);
+  flex-shrink: 0;
+  margin-left: 1rem;
+  transition: transform var(--dur-base) var(--ease-magic);
+}
+.faq__item[open] summary::after {
+  content: "\2212";
+}
+.faq__item summary:hover { color: var(--terracotta-600); }
+.faq__answer {
+  padding: 0 1.5rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ══════════════════════════════════
+   8. CTA FINAL
+   ══════════════════════════════════ */
+.cta-final {
+  text-align: center;
+  background: var(--surface-ink);
+  color: var(--text-on-dark);
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+}
+.cta-final h2 {
+  color: var(--cream-50);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  max-width: 680px;
+  margin: 0 auto;
+}
+.cta-final__sub {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  color: var(--ink-400);
+  margin-top: 1rem;
+  font-style: italic;
+}
+.cta-final__action { margin-top: 2rem; }
+.cta-final .btn--primary {
+  font-size: 1.125rem;
+  padding: 1.125rem 2.5rem;
+}
+
+/* ══════════════════════════════════
+   FOOTER
+   ══════════════════════════════════ */
+.site-footer {
+  background: var(--surface-ink);
+  color: var(--cream-100);
+  padding: 2.5rem clamp(1.25rem, 5vw, 3.5rem) 2rem;
+  border-top: 1px solid rgba(245,238,225,0.10);
+}
+.site-footer__inner {
+  max-width: var(--container-lg);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-400);
+}
+
+/* ── Scroll behavior ── */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Érase — una aventura">
+    <img class="brand__mark" src="assets/logos/erase-wordmark.svg" alt="Érase">
+    <span class="brand__tag">una aventura</span>
+  </a>
+</header>
+
+<!-- ─── 1. HERO ─── -->
+<section class="hero" data-adventure="roma">
+  <div class="hero__grid">
+    <div>
+      <span class="eyebrow">Una aventura para vivir en familia</span>
+      <h1>Hay tardes que se olvidan.<br>Otras se recuerdan <span class="accent">toda la vida.</span></h1>
+      <p class="hero__sub">No sabemos qué recordarán tus hijos cuando sean mayores. Pero sí sabemos que los recuerdos que permanecen casi nunca empiezan delante de una pantalla. Empiezan con un "¿y si hoy viajamos a Roma?".</p>
+      <div class="hero__actions">
+        <a href="#" class="btn btn--primary">Quiero empezar nuestra primera aventura</a>
+      </div>
+      <p class="hero__micro">Empieza hoy mismo.</p>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__img-wrap" data-slot="hero">
+        <img src="assets/illustrations/hero.svg" alt="Madre e hijo, con coronas de laurel, frente con frente viviendo la tarde de Roma" loading="eager">
+        <span class="hero__badge">Aventura · Roma</span>
+      </div>
+      <div class="hero__float">
+        <img src="assets/logos/isotipo-color.svg" alt="">
+        <span>"Esto no se les olvida, te lo digo yo."</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 2. LA PROMESA ─── -->
+<section class="section promesa">
+  <div class="section__inner">
+    <div class="promesa__grid">
+      <div class="promesa__img" data-slot="emocion-roma">
+        <img src="assets/illustrations/emocion-roma.png" alt="Un niño amasando pan con las manos en la harina durante la tarde" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow">La promesa</span>
+        <h2>Un sábado puede convertirse en una historia que recordaréis durante años.</h2>
+        <p class="promesa__body">Hay planes que entretienen. Y hay planes que, sin darte cuenta, acaban formando parte de la infancia. En Érase cada aventura transforma una tarde cualquiera en un mundo diferente. Hoy puede ser Roma, mañana otro lugar. Lo importante no es la aventura. Es que, dentro de unos años, alguien diga:</p>
+        <p class="promesa__quote">"¿Te acuerdas de aquella tarde…?"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 3. CÓMO EMPIEZA LA MAGIA ─── -->
+<section class="section magia">
+  <div class="section__inner">
+    <div class="magia__grid">
+      <div>
+        <span class="eyebrow">Cómo empieza la magia</span>
+        <h2>Todo está preparado para que vosotros solo tengáis que vivirlo.</h2>
+        <p class="magia__body">Cada aventura es diferente. Unas empiezan con un vídeo. Otras con una carta inesperada. Puede que cocinéis. Puede que decoréis la mesa. Puede que resolváis un misterio. O que acabéis bailando una canción que ya nunca olvidaréis. Nunca sabréis exactamente cómo empieza. Pero siempre termina igual. Con una familia que ha vivido algo juntos.</p>
+      </div>
+      <div class="magia__img" data-slot="mundo-roma">
+        <img src="assets/illustrations/mundo-roma.svg" alt="Una familia montando el salón de casa para vivir la tarde de Roma" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 4. ¿QUÉ HACEMOS ESTA TARDE? ─── -->
+<section class="section roma" data-adventure="roma">
+  <div class="section__inner">
+    <div class="roma__grid">
+      <div>
+        <span class="eyebrow">¿Qué hacemos esta tarde?</span>
+        <h2>Hoy la aventura os lleva a Roma.</h2>
+        <p class="roma__body">Una ciudad llena de historias, sabores, juegos y pequeñas misiones que iréis descubriendo paso a paso. No hace falta salir de casa para vivir algo que se sienta especial y diferente.</p>
+        <div class="roma__cta">
+          <a href="#" class="btn btn--primary">Quiero viajar a Roma</a>
+        </div>
+      </div>
+      <div class="roma__img" data-slot="alegria">
+        <img src="assets/illustrations/alegria.png" alt="Mesa romana con un coliseo de cartón, aceitunas, pan y un pergamino" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 5. GRID MUY PRONTO ─── -->
+<section class="section pronto">
+  <div class="section__inner">
+    <span class="eyebrow" style="text-align:center">Próximas aventuras</span>
+    <h2>Muy pronto…</h2>
+    <div class="pronto__adventures">
+      <div class="pronto__card" style="--fam:var(--terracotta-500);--fam-soft:var(--coral-100)">
+        <span class="pronto__card-icon">
+          <i data-lucide="mountain-snow"></i>
+          <svg class="sparkle" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1.5 8.7 5.6 12.8 14.3 14.3C21.6 16.8 17.5 20.9 16 29.6 14.5 20.9 10.4 16.8 1.7 15.3 10.4 13.8 14.5 9.7 16 1Z"/></svg>
+        </span>
+        <span class="pronto__card-name">Japón</span>
+      </div>
+      <div class="pronto__card" style="--fam:var(--blue-600);--fam-soft:var(--blue-100)">
+        <span class="pronto__card-icon">
+          <i data-lucide="compass"></i>
+          <svg class="sparkle" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1.5 8.7 5.6 12.8 14.3 14.3C21.6 16.8 17.5 20.9 16 29.6 14.5 20.9 10.4 16.8 1.7 15.3 10.4 13.8 14.5 9.7 16 1Z"/></svg>
+        </span>
+        <span class="pronto__card-name">Piratas</span>
+      </div>
+      <div class="pronto__card" style="--fam:#6A6A8E;--fam-soft:#E7E7F1">
+        <span class="pronto__card-icon">
+          <i data-lucide="rocket"></i>
+          <svg class="sparkle" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1.5 8.7 5.6 12.8 14.3 14.3C21.6 16.8 17.5 20.9 16 29.6 14.5 20.9 10.4 16.8 1.7 15.3 10.4 13.8 14.5 9.7 16 1Z"/></svg>
+        </span>
+        <span class="pronto__card-name">Espacio</span>
+      </div>
+      <div class="pronto__card" style="--fam:var(--sage-600);--fam-soft:var(--sage-100)">
+        <span class="pronto__card-icon">
+          <i data-lucide="footprints"></i>
+          <svg class="sparkle" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1.5 8.7 5.6 12.8 14.3 14.3C21.6 16.8 17.5 20.9 16 29.6 14.5 20.9 10.4 16.8 1.7 15.3 10.4 13.8 14.5 9.7 16 1Z"/></svg>
+        </span>
+        <span class="pronto__card-name">Dinosaurios</span>
+      </div>
+      <div class="pronto__card" style="--fam:var(--mustard-600);--fam-soft:var(--mustard-100)">
+        <span class="pronto__card-icon">
+          <i data-lucide="search"></i>
+          <svg class="sparkle" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1.5 8.7 5.6 12.8 14.3 14.3C21.6 16.8 17.5 20.9 16 29.6 14.5 20.9 10.4 16.8 1.7 15.3 10.4 13.8 14.5 9.7 16 1Z"/></svg>
+        </span>
+        <span class="pronto__card-name">Detectives</span>
+      </div>
+    </div>
+    <p class="pronto__cierre">Cada nueva aventura será una página más en vuestro álbum familiar.</p>
+  </div>
+</section>
+
+<!-- ─── 6. PARA QUIÉN ES ÉRASE ─── -->
+<section class="section paraquien">
+  <div class="section__inner">
+    <div class="paraquien__grid">
+      <div>
+        <span class="eyebrow">Para quién es Érase</span>
+        <h2>Para familias que disfrutan haciendo cosas juntas.</h2>
+        <ul class="paraquien__list">
+          <li>Para quienes prefieren un recuerdo a un juguete más.</li>
+          <li>Para quienes saben que las mejores cosas de la vida no son cosas.</li>
+          <li>Y para quienes quieren llenar la infancia de momentos que merezca la pena recordar.</li>
+        </ul>
+      </div>
+      <div class="paraquien__img" data-slot="producto">
+        <img src="assets/illustrations/producto.png" alt="Collage de una familia viviendo la tarde de Roma: disfraces, cocina y risas" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 7. FAQ ─── -->
+<section class="section faq">
+  <div class="section__inner">
+    <span class="eyebrow" style="text-align:center">Preguntas frecuentes</span>
+    <h2>Todo lo que querrás saber antes de empezar</h2>
+    <div class="faq__list">
+
+      <details class="faq__item card">
+        <summary>¿Qué es exactamente Érase?</summary>
+        <div class="faq__answer">Érase crea aventuras temáticas para vivir en familia desde casa. Cada una propone una historia diferente con pequeñas sorpresas, retos y momentos compartidos para transformar una tarde cualquiera en un recuerdo especial.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Todas las aventuras son iguales?</summary>
+        <div class="faq__answer">No. Cada una tiene su propia personalidad y su propia forma de sorprenderos. Algunas incluyen música, otras recetas, otras pequeños retos, elementos para ambientar la casa o recursos audiovisuales. Lo único que siempre se mantiene es la historia que une toda la experiencia.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Cuánto dura una aventura?</summary>
+        <div class="faq__answer">Depende de vuestro ritmo. Hay familias que la viven en un par de horas y otras que convierten toda la tarde en una pequeña celebración. No hay prisa.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Para qué edades está pensado?</summary>
+        <div class="faq__answer">Principalmente para familias con niños entre 4 y 10 años, aunque muchas actividades pueden adaptarse para que hermanos mayores o pequeños también participen.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Necesitamos preparar muchas cosas?</summary>
+        <div class="faq__answer">No. La idea es precisamente quitaros trabajo. Solo tendréis que seguir la aventura y disfrutar juntos del camino.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Hace falta comprar materiales?</summary>
+        <div class="faq__answer">En la mayoría de aventuras utilizaréis cosas habituales que ya hay en casa. Si alguna necesita algo específico, siempre lo sabréis antes de empezar.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Y si mis hijos ya no creen en la magia?</summary>
+        <div class="faq__answer">No pasa nada. Érase no depende de que crean en la magia, sino de que quieran jugar, imaginar y compartir tiempo juntos. De hecho, muchos niños que ya no creen en la magia disfrutan aún más porque se implican en la historia, proponen ideas y se convierten en parte activa de la aventura. No se trata de hacerles creer algo. Se trata de vivir algo juntos.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Habrá nuevas aventuras?</summary>
+        <div class="faq__answer">Sí. Roma es solo el comienzo. Ya estamos preparando nuevas aventuras y nuevas historias para que siempre tengáis una nueva experiencia que vivir juntos.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Qué incluye cada aventura?</summary>
+        <div class="faq__answer">Cada aventura incluye todo lo necesario para guiaros paso a paso: una historia, propuestas de actividades, ideas para ambientar el espacio y pequeños momentos pensados para sorprenderos. No tenéis que inventar nada. Solo seguir la historia y dejaros llevar.</div>
+      </details>
+
+      <details class="faq__item card">
+        <summary>¿Puedo regalar una aventura?</summary>
+        <div class="faq__answer">Sí. Es un regalo pensado para compartirse. Porque, al final, no se regala un objeto. Se regala una tarde en familia.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── 8. CTA FINAL ─── -->
+<section class="cta-final">
+  <div class="section__inner" style="max-width:var(--container-md)">
+    <h2>Dentro de unos años habrá cientos de sábados que nadie recordará.</h2>
+    <p class="cta-final__sub">Ojalá este sea uno de los que sí.</p>
+    <div class="cta-final__action">
+      <a href="#" class="btn btn--primary">Empieza vuestra primera aventura</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 Érase — una aventura</span>
+    <span>Hecho con cariño, no con prisa.</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>if (window.lucide) { lucide.createIcons(); }</script>
+</body>
+</html>

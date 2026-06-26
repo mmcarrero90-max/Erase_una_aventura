@@ -1,0 +1,13 @@
+# Keep the upload lean — only the site/ folder is served.
+# (gitignore syntax; a leading "/" anchors to the project root,
+#  so site/assets images are NOT affected.)
+_handoff/
+.claude/
+serve.ps1
+CLAUDE.md
+*.zip
+*.pdf
+/*.svg
+/*.png
+/*.jpg
+/*.jpeg

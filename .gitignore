@@ -1,0 +1,16 @@
+# Heavy design-system handoff (not needed to serve the site)
+_handoff/
+"Érase — Design System-handoff.zip"
+*.zip
+*.pdf
+
+# Local dev helpers
+serve.ps1
+.claude/
+.vercel/
+
+# Loose source assets at repo root — the served copies live in site/assets/
+/*.svg
+/*.png
+/*.jpg
+/*.jpeg
