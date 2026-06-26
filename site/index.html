@@ -636,6 +636,91 @@ img { display: block; max-width: 100%; }
 }
 
 /* ══════════════════════════════════
+   CAPTURA · lead magnet (Cápsula del Tiempo)
+   ══════════════════════════════════ */
+.capture {
+  background-color: var(--cream-100);
+  background-image: url("assets/textures/confetti.png");
+  background-size: 460px;
+  text-align: center;
+}
+.capture__card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+}
+.capture h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-top: 0.5rem;
+}
+.capture__sub {
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 1rem auto 0;
+}
+.capture__sub strong { color: var(--terracotta-600); font-weight: var(--fw-extra); }
+.capture__list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem auto 0;
+  max-width: 460px;
+  display: grid;
+  gap: 0.625rem;
+  text-align: left;
+}
+.capture__list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.capture__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mustard-500);
+}
+.capture__form {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin: 1.75rem auto 0;
+  max-width: 480px;
+}
+.capture__input {
+  flex: 1 1 240px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.95rem 1.25rem;
+  border: 1.5px solid var(--ink-300);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--ink-800);
+}
+.capture__input::placeholder { color: var(--ink-400); }
+.capture__form .btn--primary { flex: 0 0 auto; }
+.capture__micro {
+  margin: 1rem auto 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  max-width: 430px;
+  line-height: 1.45;
+}
+
+/* ══════════════════════════════════
    7. FAQ
    ══════════════════════════════════ */
 .faq {
@@ -767,7 +852,7 @@ html { scroll-behavior: smooth; }
       <h1>Hay tardes que se olvidan.<br>Otras se recuerdan <span class="accent">toda la vida.</span></h1>
       <p class="hero__sub">No sabemos qué recordarán tus hijos cuando sean mayores. Pero sí sabemos que los recuerdos que permanecen casi nunca empiezan delante de una pantalla. Empiezan con un "¿y si hoy viajamos a Roma?".</p>
       <div class="hero__actions">
-        <a href="#" class="btn btn--primary">Quiero empezar nuestra primera aventura</a>
+        <a href="#capsula" class="btn btn--primary">Quiero empezar nuestra primera aventura</a>
       </div>
       <p class="hero__micro">Empieza hoy mismo.</p>
     </div>
@@ -826,7 +911,7 @@ html { scroll-behavior: smooth; }
         <h2>Hoy la aventura os lleva a Roma.</h2>
         <p class="roma__body">Una ciudad llena de historias, sabores, juegos y pequeñas misiones que iréis descubriendo paso a paso. No hace falta salir de casa para vivir algo que se sienta especial y diferente.</p>
         <div class="roma__cta">
-          <a href="#" class="btn btn--primary">Quiero viajar a Roma</a>
+          <a href="#capsula" class="btn btn--primary">Quiero viajar a Roma</a>
         </div>
       </div>
       <div class="roma__img" data-slot="alegria">
@@ -902,6 +987,31 @@ html { scroll-behavior: smooth; }
   </div>
 </section>
 
+<!-- ─── CAPTURA · lead magnet (Cápsula del Tiempo) ─── -->
+<section class="section capture" id="capsula">
+  <div class="section__inner">
+    <div class="capture__card">
+      <span class="eyebrow">Vuestra primera aventura · gratis</span>
+      <h2>Empezad esta misma tarde, gratis.</h2>
+      <p class="capture__sub">Os enviamos <strong>La Cápsula del Tiempo</strong>: un ritual para guardar quiénes sois hoy, antes de que vuestro álbum empiece a llenarse de aventuras.</p>
+      <ul class="capture__list">
+        <li>Un ritual para vivir hoy, con cosas que ya tenéis en casa.</li>
+        <li>La Llave: vuestra cápsula con la foto y el vídeo de este año.</li>
+        <li>Pensado para repetir cada año y ver cómo crecéis.</li>
+      </ul>
+      <form class="capture__form" id="capture-form"
+            action="https://app.kit.com/forms/FORM_ID/subscriptions"
+            method="POST" target="_blank">
+        <!-- TODO(Kit): sustituir FORM_ID por el ID real del formulario antes de desplegar -->
+        <input class="capture__input" type="email" name="email_address" required
+               placeholder="tucorreo@email.com" aria-label="Tu correo electrónico">
+        <button type="submit" id="capture-submit" class="btn btn--primary">Quiero empezar →</button>
+      </form>
+      <p class="capture__micro">Os la enviamos al instante. Sin spam — solo os escribimos cuando hay algo que merezca la pena vivir.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ─── 7. FAQ ─── -->
 <section class="section faq">
   <div class="section__inner">
@@ -969,7 +1079,7 @@ html { scroll-behavior: smooth; }
     <h2>Dentro de unos años habrá cientos de sábados que nadie recordará.</h2>
     <p class="cta-final__sub">Ojalá este sea uno de los que sí.</p>
     <div class="cta-final__action">
-      <a href="#" class="btn btn--primary">Empieza vuestra primera aventura</a>
+      <a href="#capsula" class="btn btn--primary">Empieza vuestra primera aventura</a>
     </div>
   </div>
 </section>
@@ -984,5 +1094,25 @@ html { scroll-behavior: smooth; }
 
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>if (window.lucide) { lucide.createIcons(); }</script>
+
+<!-- Captura Kit: fire-and-redirect (sin backend). El alta la procesa Kit;
+     tras enviar, redirigimos a la página de la Cápsula del Tiempo. -->
+<script>
+(function () {
+  var form = document.getElementById('capture-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    var email = form.querySelector('input[type="email"]');
+    if (!email || !email.value) return; // deja actuar a la validación nativa
+    e.preventDefault();
+    form.removeAttribute('target');      // a partir de aquí controla el JS
+    var btn = document.getElementById('capture-submit');
+    if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
+    var go = function () { window.location.href = '/capsula-del-tiempo.html'; };
+    fetch(form.action, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+      .then(go).catch(go);               // redirige pase lo que pase
+  });
+})();
+</script>
 </body>
 </html>

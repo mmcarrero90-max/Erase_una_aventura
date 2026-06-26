@@ -6,6 +6,64 @@ Fuente de verdad visual: `erase-tokens.css` y `erase-tokens.json` (en el repo).
 
 ---
 
+## Estado del proyecto · build & deploy (act. 2026-06-26)
+
+**La landing está construida y EN PRODUCCIÓN.**
+
+- **Código:** `site/index.html` — un único HTML estático con los design tokens
+  **inlineados** en `<style>` (color, tipografía, espaciado, efectos).
+  ⚠️ El `erase-tokens.css` / `erase-tokens.json` que menciona este doc **nunca
+  existió** en el repo; los tokens reales llegaron en el zip del design system
+  (`_handoff/rase-design-system/project/tokens/*.css`) y de ahí se inlinearon.
+- **Assets:** en `site/assets/` (`logos/`, `illustrations/`, `textures/`, `icons/`).
+- **Deploy:** GitHub `mmcarrero90-max/Erase_una_aventura` → Vercel
+  `https://erase-una-aventura.vercel.app`. `vercel.json` (raíz) sirve la carpeta
+  `site/`; `.vercelignore` excluye `_handoff` y archivos no-web. Flujo: `git push`
+  a `main` → Vercel republica solo.
+- **Header:** lockup centrado = wordmark coral (`erase-wordmark.svg`) + "una
+  aventura" en texto (Nunito Sans, mayúsculas espaciadas) debajo.
+- **"Muy pronto":** iconos Lucide (CDN) en color por familia + sparkle mostaza.
+  **Nada de emoji** (la marca los prohíbe).
+- **Fondos:** crema de base; algunas secciones con lavado de color. Dirección
+  acordada con el usuario: **crema general y destacar PUNTUALMENTE con verde y
+  amarillo**, no un color distinto por sección (pendiente de afinar).
+
+### Decisiones y aprendizajes (no repetir errores)
+- **Logo:** el `wordmark-color.svg` original traía un **rectángulo de fondo crema
+  horneado** + era un lockup apilado con padding → se fundía con el header crema y
+  salía diminuto. Sustituido por `erase-wordmark.svg` (wordmark "Érase",
+  **fondo transparente**). Regla: comprobar si un SVG de logo trae fondo propio
+  antes de usarlo (test: ponlo sobre fondo oscuro; si aparece una caja, tiene fondo).
+- **Coral como texto:** coral-500 sobre crema = 2.68:1 → **FALLA** (incluso texto
+  grande, mín. 3.0). Para acentos grandes (titular hero, citas) usar
+  **coral-600 #C8543C ≈ 3.8:1**, que pasa AA *solo* por ser texto grande. Coral
+  jamás en texto pequeño.
+- **Textura "Solo chispas":** existe en el design system del usuario pero **no se
+  exportó** en el zip (solo `confetti.png` = chispas + alguna galea, y
+  `helmets.png` = galeas). "Muy pronto" usa `confetti.png` de momento. Pendiente:
+  que el usuario exporte la trama solo-chispas.
+- **Conectar a Claude Design:** `DesignSync` requiere `/design-login` interactivo,
+  **no disponible en este entorno**. Vía válida: el usuario adjunta los archivos
+  (PNG/SVG) o reexporta el zip del design system.
+
+### Imágenes
+Los 5 slots de foto ya tienen imagen **real** (ver tabla de slots abajo, ahora con
+tamaños de export). El usuario las entrega nombradas por su sección; se copian con
+nombre web-safe al slot. ⚠️ `hero.svg` y `mundo-roma.svg` pesan ~3 MB (imagen
+embebida en base64) → **pendiente optimizar** a JPG/WebP sueltos (~200–400 KB).
+
+### Pendiente / próximo
+- **Sección de captación de leads** — solicitada por el usuario (excepción
+  explícita al copy congelado). Enfoque acordado: **NO venta**; tono suave tipo
+  *"¿quieres saber más de nuestros productos?"* (interés / newsletter), no
+  "compra ahora". Proveedor: **placeholder por ahora** (formulario maquetado +
+  TODO de conexión, sin guardar todavía). Al añadirla, apuntar los CTA existentes
+  (hero, Roma, CTA final, hoy en `#`) a esa sección.
+- Optimizar pesos de imágenes (SVG embebidos del hero y "Cómo empieza la magia").
+- Integrar la trama "solo chispas" cuando el usuario la exporte.
+
+---
+
 ## Boot Sequence (run silently before responding)
 
 1. Read `principles.md` — non-negotiables.
@@ -57,6 +115,14 @@ isn't installed yet, say so and proceed manually; the routing rule stays valid.)
 - "Copy sounds generic" → `brand.md` (o la sección inline) no se leyó. Léela, redraft.
 - "Wrong folder" → route by domain, never project root.
 - "Suena a SaaS / a PDF" → ver **Voz y copy** abajo. Vende la tarde, no el archivo.
+- "El logo no se ve / sale diminuto" → el SVG del logo trae fondo crema horneado
+  y/o es un lockup apilado. Usa `erase-wordmark.svg` (transparente) y dale tamaño.
+- "Coral ilegible como texto" → coral-500 falla AA sobre crema. Solo coral-600 y
+  solo en texto grande (titulares, citas).
+- "No puedo conectar a Claude Design" → `DesignSync` necesita login interactivo no
+  disponible aquí; pide al usuario los archivos o el zip reexportado.
+- "El sitio no carga en Vercel / 404" → Vercel sirve `site/` vía `vercel.json`; no
+  muevas el `index.html` fuera de `site/`.
 
 ---
 
@@ -255,19 +321,22 @@ tarde? → Grid "muy pronto" → Para quién es Érase → FAQ → CTA final.
 
 
 
-Las imágenes actuales son **IA, de placeholder**, a sustituir por sesión real al
-lanzar. Maquétalas en slots nombrados para intercambiarlas sin rediseñar:
+Las imágenes ya están sustituidas por las **definitivas** (el usuario las entrega
+nombradas por su sección; se copian con nombre web-safe al slot). Export
+recomendado = **2× del tamaño mostrado**, JPG calidad ~80 o WebP.
+`aventura-pekin` hoy son tarjetas de icono (sin foto).
 
-| Slot | Sección | Ratio |
-|---|---|---|
-| `hero` | Hero (Roma) | 3:2 |
-| `emocion-roma` | La promesa | 2:3 |
-| `mundo-roma` | Cómo empieza la magia | 3:2 |
-| `alegria` | ¿Qué hacemos esta tarde? | 2:3 |
-| `aventura-pekin` | Grid "muy pronto" | 4:5 |
-| `producto` | Para quién es Érase | 2:3 |
+| Slot | Sección | Ratio | Export (2×) | Archivo actual |
+|---|---|---|---|---|
+| `hero` | Hero (Roma) | 3:2 | 2480×1654 | `hero.svg` ⚠️ ~3 MB |
+| `emocion-roma` | La promesa | 2:3 | 1080×1620 | `emocion-roma.png` |
+| `mundo-roma` | Cómo empieza la magia | 3:2 | 1120×746 | `mundo-roma.svg` ⚠️ ~3 MB |
+| `alegria` | ¿Qué hacemos esta tarde? | 2:3 | 1080×1620 | `alegria.png` |
+| `aventura-pekin` | Grid "muy pronto" | 4:5 | 800×1000 | (iconos, sin foto) |
+| `producto` | Para quién es Érase | 2:3 | 1080×1620 | `producto.png` |
 
-El hero deja el tercio izquierdo despejado para el titular.
+El hero deja el tercio izquierdo despejado para el titular. (Los `.svg` marcados
+llevan la imagen embebida y pesan ~3 MB; conviene exportarlos sueltos en JPG/WebP.)
 
 ---
 
